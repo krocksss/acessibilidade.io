@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Título da Notícia - TV News</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <a href="#main-content" class="skip-link">Pular para o Conteúdo Principal</a>
+
+    <header class="site-header">
+        <div class="container">
+            <div class="logo">TV News</div>
+
+            <div class="accessibility-toolbar">
+                <button id="decrease-font" title="Diminuir fonte">A-</button>
+                <button id="increase-font" title="Aumentar fonte">A+</button>
+                <button id="toggle-contrast" title="Alternar Alto Contraste">Contraste</button>
+                <button id="voice-control" title="Ativar controle por voz">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M3.5 6.5A.5.5 0 0 1 4 7v1a4 4 0 0 0 8 0V7a.5.5 0 0 1 1 0v1a5 5 0 0 1-4.5 4.975V15h3a.5.5 0 0 1 0 1h-7a.5.5 0 0 1 0-1h3v-2.025A5 5 0 0 1 3 8V7a.5.5 0 0 1 .5-.5z"/>
+                        <path d="M8 8a3 3 0 0 0-3-3V3a3 3 0 0 0 6 0v2a3 3 0 0 0-3 3z"/>
+                    </svg>
+                </button>
+            </div>
+
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#">Brasil</a></li>
+                    <li><a href="#">Mundo</a></li>
+                    <li><a href="#">Economia</a></li>
+                    <li><a href="#">Esportes</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" class="container">
+        <article class="news-article">
+            <h1>Título da Notícia Principal que será lida</h1>
+            <p class="subtitle">Subtítulo ou "olho" da notícia, explicando o ponto principal.</p>
+
+            <h1>Título da Notícia Principal que será lida</h1>
+            <p class="subtitle">Subtítulo ou "olho" da notícia...</p>
+
+            <div class="reader-controls">
+                <button id="read-article" title="Ouvir a notícia">Ouvir Notícia</button>
+                <button id="stop-article" title="Parar a leitura" style="display: none;">Parar Leitura</button>
+            </div>
+
+            <img src="https://via.placeholder.com/800x400.png?text=Imagem+Principal" ...>
+
+            <img src="https://via.placeholder.com/800x400.png?text=Imagem+Principal" alt="Descrição detalhada da imagem principal da notícia." class="main-article-image">
+
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed euismod, nisl quis tempor aliquam, nunc nisl aliquet nisl, eget aliquam nisl nisl sit amet nisl. Nulla facilisi. Sed euismod, nisl quis tempor aliquam, nunc nisl aliquet nisl, eget
+                aliquam nisl nisl sit amet nisl. Nulla facilisi.</p>
+
+            <p>Phasellus nec iaculis mauris. <a href="#">Aliquam erat volutpat</a>. Curabitur non nulla sit amet nisl tempus convallis quis ac lectus. Vivamus magna justo, lacinia eget consectetur sed, convallis at tellus. Cras ultricies ligula sed magna
+                dictum porta.</p>
+
+            <h2>Um subtítulo dentro do texto</h2>
+
+            <p>Proin eget tortor risus. Curabitur arcu erat, accumsan id imperdiet et, porttitor at sem. Donec rutrum congue leo eget malesuada. Nulla porttitor accumsan tincidunt. Mauris blandit aliquet elit, eget tincidunt nibh pulvinar a.</p>
+
+            <ul>
+                <li>Item de lista 1</li>
+                <li>Item de lista 2</li>
+                <li>Item de lista 3</li>
+            </ul>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2025 TV News. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

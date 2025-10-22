@@ -1,0 +1,303 @@
+/* Configurações Globais e Variáveis */
+
+:root {
+    --font-size: 1rem;
+    /* 16px por padrão */
+    --primary-color: #0056b3;
+    --text-color: #333;
+    --bg-color: #ffffff;
+    --border-color: #ddd;
+    --focus-outline: 3px solid #007bff;
+}
+
+
+/* Reset Básico */
+
+body,
+h1,
+h2,
+p,
+ul {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-size: var(--font-size);
+    /* Controlado pelo JS */
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+/* --- FOCO ACESSIBILIDADE MOTORA (Teclado) --- */
+
+
+/* 1. Skip Link */
+
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: var(--primary-color);
+    color: white;
+    padding: 8px;
+    z-index: 100;
+    transition: top 0.3s;
+}
+
+.skip-link:focus {
+    top: 0;
+    outline: var(--focus-outline);
+}
+
+
+/* 2. Foco Visível para TODOS os elementos interativos */
+
+a:focus,
+button:focus {
+    outline: var(--focus-outline);
+    outline-offset: 2px;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.7);
+}
+
+
+/* Header e Navegação */
+
+.site-header {
+    background: #f4f4f4;
+    padding: 1rem 0;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.site-header .container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+}
+
+.main-nav a {
+    padding: 0.5rem 1rem;
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: bold;
+}
+
+.main-nav a:hover {
+    background-color: #e0e0e0;
+}
+
+
+/* Barra de Acessibilidade */
+
+.accessibility-toolbar button {
+    font-size: 0.9rem;
+    padding: 0.3rem 0.6rem;
+    margin-left: 0.3rem;
+    cursor: pointer;
+    background: #e0e0e0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    vertical-align: middle;
+}
+
+.accessibility-toolbar button:hover {
+    background: #ccc;
+}
+
+.accessibility-toolbar button#voice-control.active {
+    background-color: #c82333;
+    /* Vermelho 'gravando' */
+    color: white;
+}
+
+.high-contrast .accessibility-toolbar button#voice-control.active {
+    background-color: #ffeb3b;
+    color: #000;
+}
+
+
+/* Conteúdo Principal (Homepage) */
+
+main {
+    padding: 2rem 0;
+}
+
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.news-card {
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.news-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.news-card h2,
+.news-card p {
+    padding: 0 1rem 1rem;
+}
+
+.news-card h2 a {
+    text-decoration: none;
+    color: var(--primary-color);
+}
+
+
+/* Conteúdo Principal (Artigo) */
+
+.news-article h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.news-article .subtitle {
+    font-size: 1.3rem;
+    color: #555;
+    margin-bottom: 1.5rem;
+}
+
+.main-article-image {
+    width: 100%;
+    height: auto;
+    margin-bottom: 1.5rem;
+}
+
+.news-article p,
+.news-article ul {
+    margin-bottom: 1.5rem;
+}
+
+
+/* Footer */
+
+.site-footer {
+    background: #333;
+    color: #f4f4f4;
+    text-align: center;
+    padding: 2rem 0;
+    margin-top: 2rem;
+}
+
+
+/* --- FOCO ACESSIBILIDADE VISÃO (Alto Contraste) --- */
+
+body.high-contrast {
+    --primary-color: #ffeb3b;
+    /* Amarelo brilhante para links */
+    --text-color: #ffffff;
+    --bg-color: #000000;
+    --border-color: #ffffff;
+}
+
+
+/* Ajustes específicos de alto contraste */
+
+.high-contrast .site-header {
+    background: #111;
+}
+
+.high-contrast .main-nav a:hover,
+.high-contrast .accessibility-toolbar button:hover {
+    background-color: #333;
+}
+
+.high-contrast .news-card {
+    box-shadow: none;
+}
+
+.high-contrast .site-footer {
+    background: #1a1a1a;
+    color: #ffffff;
+}
+
+
+/* --- Design Reativo (Responsivo) --- */
+
+@media (max-width: 768px) {
+    .site-header .container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .accessibility-toolbar {
+        margin: 0.5rem 0;
+    }
+    .main-nav ul {
+        flex-direction: column;
+        width: 100%;
+    }
+    .main-nav a {
+        display: block;
+        padding: 0.8rem 0;
+    }
+}
+
+
+/* ... no final do style.css ... */
+
+.reader-controls {
+    margin-bottom: 1.5rem;
+}
+
+.reader-controls button {
+    font-size: 1rem;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    background-color: var(--primary-color);
+    color: var(--bg-color);
+    border: none;
+    border-radius: 4px;
+}
+
+.high-contrast .reader-controls button {
+    color: var(--bg-color);
+    /* No modo contraste, o texto do botão fica preto */
+    background-color: var(--primary-color);
+    /* e o fundo amarelo */
+}
+
+.reader-controls button:hover {
+    opacity: 0.8;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
